@@ -1,0 +1,23 @@
+name = "social-media-manager"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# The web page (public/) and the example report.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Daily usage counters (protect the shared YouTube quota).
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "f602ef2a62814e179c393e596d708962"
+
+[vars]
+REPORTS_PER_USER_PER_DAY = "3"
+REPORTS_PER_DAY = "20"   # YouTube's free quota is 10,000 units/day; a report uses about 350
+
+# Secrets (never in this file), set with `npx wrangler secret put NAME`:
+#   YOUTUBE_API_KEY     YouTube Data API v3 key (Google Cloud console)
+#   MCP_SIGNING_SECRET  long random string; signs each visitor's personal MCP token
+#   MCP_TOKEN           optional owner token for the command-line agent (no per-user limits)

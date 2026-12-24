@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social Media Manager: AI YouTube report</title>
+<meta name="description" content="An AI agent that pulls real YouTube data, makes charts and tells you where your content is weak and what to post next.">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:light-dark(#f6f7fb,#12141a);--card:light-dark(#fff,#1c1f27);--ink:light-dark(#1b2030,#e9ecf3);--mute:light-dark(#5c6477,#a4acbc);--line:light-dark(#e3e7ef,#2d323d);--acc:light-dark(#d1364b,#ff7b8a);--acc2:light-dark(#2f6fde,#7aa7ff);--soft:light-dark(#fdecee,#3a242a)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:28px 16px 60px}
+header h1{font-size:clamp(28px,5vw,42px);line-height:1.1;margin:0 0 8px}
+header p{color:var(--mute);margin:0 0 18px;font-size:17px;max-width:680px}
+.card{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 6px 26px #0000000d;margin-bottom:16px}
+label{display:grid;gap:6px;font-weight:650;font-size:15px}
+input,select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px;width:100%}
+input:focus,select:focus{outline:none;border-color:var(--acc2)}
+.grid{display:grid;gap:14px;grid-template-columns:2fr 1fr}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:750;border:0;border-radius:99px;padding:12px 22px;background:var(--acc);color:#fff;cursor:pointer;min-height:46px}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:wait}
+.hint{color:var(--mute);font-size:14px}
+.hint a,.note a{color:var(--acc2)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px;color:var(--mute)}
+.chk input{width:18px;height:18px;min-height:0}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:14px}
+ol.steps{margin:6px 0 0;padding-left:20px}
+#progress{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+#progress li{padding:8px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+#progress li:last-child{outline:2px solid var(--acc2)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:30%;background:var(--acc2);animation:slide 1.4s ease-in-out infinite}
+@keyframes slide{0%{margin-left:-30%}100%{margin-left:100%}}
+iframe{width:100%;height:80vh;border:1px solid var(--line);border-radius:14px;background:#fff}
+.err{color:var(--acc);font-weight:650}
+footer{color:var(--mute);font-size:13px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📈 Social Media Manager</h1>
+  <p>An AI agent pulls a YouTube channel's real data, makes charts, and tells you <b>what's working, where the content is weak, what viewers say, and what to post next</b>.</p>
+  <div class="row"><a class="btn ghost" href="/example/" target="_blank" rel="noopener">See an example report</a><a class="hint" href="https://github.com/valikaraj/social-media-manager-agent" target="_blank" rel="noopener">How it works (code on GitHub)</a></div>
+</header>
+
+<section class="card" id="form" style="margin-top:18px">
+  <form id="f">
+    <label>Your Anthropic API key
+      <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." required>
+    </label>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" id="remember"> Remember the key on this device</label>
+    <p class="hint" style="margin:6px 0 16px">No key? Create one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">Claude Console</a> (add a few dollars of credit under Billing).</p>
+    <div class="grid">
+      <label>YouTube channel
+        <input id="channel" placeholder="@TEDEd, a channel link, or a name" required maxlength="120">
+      </label>
+      <label>Spending cap
+        <select id="budget"><option value="2">$2</option><option value="3" selected>$3</option><option value="5">$5</option><option value="10">$10</option></select>
+      </label>
+    </div>
+    <div class="row" style="margin-top:16px"><button class="btn" id="go">Make my report</button><span class="hint">Takes about 10 minutes. A report usually costs about $2.</span></div>
+  </form>
+  <div class="note"><b>Your key stays yours.</b> It's sent over HTTPS only to run your report and is never saved on our server or logged. The agent runs in <b>your own Anthropic account</b> (Claude Managed Agents), and the spending cap stops it there. In your Claude Console you'll see a "Social Media Manager" agent, a sandbox environment and a vault. That's this app.</div>
+</section>
+
+<section class="card" id="run" hidden>
+  <div class="row" style="justify-content:space-between"><h2 style="margin:0;font-size:22px" id="runTitle">Working on your report…</h2><span class="hint" id="cost"></span></div>
+  <div class="bar" id="bar"><i></i></div>
+  <ul id="progress"></ul>
+  <p class="hint" id="runHint">You can leave this page open. If you close it, come back on this device and the report will still be here.</p>
+  <div class="row" id="runBtns" hidden><button class="btn ghost" id="again">Make another report</button></div>
+</section>
+
+<section class="card" id="result" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0;font-size:22px">Your report</h2><button class="btn" id="dl">Download</button></div>
+  <iframe id="frame" sandbox="allow-popups allow-popups-to-escape-sandbox" title="Social media report"></iframe>
+</section>
+
+<footer>Built by <a href="https://valikaraj.github.io" style="color:inherit">Valika Raj</a> · Claude Managed Agents + a YouTube MCP server on Cloudflare Workers</footer>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const store=()=>localStorage.getItem('smm-key')?localStorage:sessionStorage;
+$('#key').value=localStorage.getItem('smm-key')||sessionStorage.getItem('smm-key')||'';
+$('#remember').checked=!!localStorage.getItem('smm-key');
+let job=JSON.parse(localStorage.getItem('smm-job')||'null'), html='', timer=null;
+
+async function call(path,body){
+  const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json','x-anthropic-key':$('#key').value.trim()},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({error:'Unexpected response'}));
+  if(!r.ok) throw Object.assign(new Error(j.error||'Something went wrong'),{status:r.status});
+  return j;
+}
+function saveKey(){const k=$('#key').value.trim();localStorage.removeItem('smm-key');sessionStorage.removeItem('smm-key');($('#remember').checked?localStorage:sessionStorage).setItem('smm-key',k)}
+$('#remember').onchange=saveKey;
+
+$('#f').onsubmit=async e=>{
+  e.preventDefault(); saveKey(); const b=$('#go'); b.disabled=true; b.textContent='Starting…';
+  try{
+    const r=await call('/api/start',{channel:$('#channel').value,budget:+$('#budget').value});
+    job={session_id:r.session_id,channel:$('#channel').value.trim(),budget:r.budget,started:Date.now()};
+    localStorage.setItem('smm-job',JSON.stringify(job)); watch();
+  }catch(er){alert(er.message)}
+  b.disabled=false; b.textContent='Make my report';
+};
+
+function watch(){
+  $('#form').hidden=true; $('#run').hidden=false; $('#result').hidden=true; $('#runBtns').hidden=true; $('#bar').hidden=false;
+  $('#runTitle').textContent=`Working on ${job.channel}…`; $('#progress').innerHTML='<li>🚀 Starting the agent in your Anthropic account</li>';
+  clearInterval(timer); poll(); timer=setInterval(poll,5000);
+}
+async function poll(){
+  if(!$('#key').value.trim()){clearInterval(timer);$('#form').hidden=false;$('#runHint').innerHTML='<span class="err">Enter your API key above to keep watching this report.</span>';return}
+  try{
+    const s=await call('/api/status',{session_id:job.session_id});
+    if(s.lines.length) $('#progress').innerHTML=s.lines.map(l=>`<li>${l.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}</li>`).join('');
+    $('#cost').textContent=s.cost!=null?`Spent so far: $${s.cost.toFixed(2)} of $${job.budget}`:'';
+    if(s.done){
+      clearInterval(timer); $('#bar').hidden=true; $('#runBtns').hidden=false;
+      if(s.stop==='budget_reached'){$('#runTitle').textContent='Stopped at your spending cap';$('#runHint').textContent='The agent reached your cap before finishing. Try again with a higher cap.';}
+      else {$('#runTitle').textContent='Done! 🎉';$('#runHint').textContent='';await loadReport()}
+    }
+  }catch(er){ if(er.status===401||er.status===403){clearInterval(timer);$('#runHint').innerHTML=`<span class="err">${er.message}</span>`;$('#runBtns').hidden=false} }
+}
+async function loadReport(){
+  for(let i=0;i<5;i++){
+    try{const r=await call('/api/report',{session_id:job.session_id,channel:job.channel});html=r.html;$('#frame').srcdoc=html;$('#result').hidden=false;$('#result').scrollIntoView({behavior:'smooth'});return}
+    catch(er){if(er.status!==404){$('#runHint').innerHTML=`<span class="err">${er.message}</span>`;return}await new Promise(r=>setTimeout(r,3000))}
+  }
+  $('#runHint').textContent='The agent finished but no report file was found.';
+}
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=`social-report-${(job.channel||'channel').replace(/[^\w-]+/g,'-')}.html`;a.click()};
+$('#again').onclick=()=>{localStorage.removeItem('smm-job');job=null;clearInterval(timer);$('#run').hidden=true;$('#result').hidden=true;$('#form').hidden=false};
+if(job) watch();
+</script>
+</body>
+</html>

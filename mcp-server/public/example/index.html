@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social media report: @TEDEd</title><meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:light-dark(#f7f8fb,#14161c);--card:light-dark(#fff,#1d2028);--ink:light-dark(#1d2230,#e9ecf3);--mute:light-dark(#5d6577,#a5adbd);--line:light-dark(#e6e9f0,#2c313c);--acc:light-dark(#d1364b,#ff7b8a)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:920px;margin:24px auto;padding:28px clamp(16px,4vw,44px);background:var(--card);border-radius:20px;box-shadow:0 6px 30px #0000000f}
+.badge{display:inline-block;font-size:13px;font-weight:700;color:var(--acc);border:1.5px solid var(--acc);border-radius:99px;padding:2px 10px;margin-bottom:6px}
+h1{font-size:clamp(26px,4vw,34px);line-height:1.2;margin:.2em 0 .4em}h2{margin-top:1.8em;padding-top:.6em;border-top:1px solid var(--line)}h3{margin-top:1.4em}
+img{display:block;max-width:100%;height:auto;margin:16px auto 4px;border-radius:12px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;display:block;overflow-x:auto}th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:light-dark(#f1f3f8,#252935)}
+td:not(:first-child),th:not(:first-child){white-space:nowrap}code{background:light-dark(#f1f3f8,#252935);padding:1px 6px;border-radius:6px;font-size:.9em}
+blockquote{margin:12px 0;padding:4px 16px;border-left:4px solid var(--acc);color:var(--mute)}hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+footer{max-width:920px;margin:0 auto 30px;color:var(--mute);font-size:13px;text-align:center}
+</style></head><body><main><span class="badge">AI social media report · real YouTube data</span>
+<h1>TED-Ed (@TEDEd) — YouTube Report</h1>
+<h2>Summary</h2>
+<p>TED-Ed&#39;s best results come from short animated videos about the viewer&#39;s own life (body, mind, money). Mind &amp; psychology videos reach <strong>2.54x</strong> and body &amp; health <strong>1.69x</strong> the views of a typical video of the same age. The weak spots are the side series (<em>Public Speaking 101</em> at <strong>0.60x</strong>, <em>Think Like A Musician</em> at <strong>0.19x</strong>) and titles that hide the topic. The audience&#39;s loudest request is to bring back the riddles (riddle comments drew <strong>8,439 likes</strong>), and TED-Ed posted <strong>0 Shorts</strong>, even though Shorts are <strong>65 of the 75</strong> top recent videos on its themes. Next month: more practical &quot;what happens if…&quot; topics, a riddle, Shorts cut from past hits, and clearer titles.</p>
+<h2>Snapshot</h2>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subscribers (followers)</td>
+<td>23,100,000</td>
+</tr>
+<tr>
+<td>Total channel views</td>
+<td>4,827,994,839</td>
+</tr>
+<tr>
+<td>Total videos on channel</td>
+<td>2,406</td>
+</tr>
+<tr>
+<td>Videos analysed</td>
+<td>Last 50 (posted 2026-05-26 to 2026-12-22, UTC)</td>
+</tr>
+<tr>
+<td>Data as of</td>
+<td>about 2026-12-24 00:48 UTC</td>
+</tr>
+<tr>
+<td>Posts per week</td>
+<td>1.7</td>
+</tr>
+<tr>
+<td>Format mix</td>
+<td>50 long videos, 0 Shorts (median length 5.8 min)</td>
+</tr>
+<tr>
+<td>Median views per video</td>
+<td>545,306</td>
+</tr>
+<tr>
+<td>Median views per day</td>
+<td>6,868</td>
+</tr>
+<tr>
+<td>Median engagement rate (likes + comments per 100 views)</td>
+<td>1.49</td>
+</tr>
+<tr>
+<td>Posting days (UTC)</td>
+<td>Tuesday 31 videos, Thursday 19 videos</td>
+</tr>
+</tbody></table>
+<p><em>Sources: public YouTube data via find_channel, get_recent_posts, get_post_comments (318 top comments on 8 videos) and search_topic (3 searches). Raw results are in</em> <code>data/</code><em>; all calculations are in</em> <code>analysis.py</code><em>. All times are UTC.</em></p>
+<p><img src="charts/08_channel_format.png" alt="TED-Ed format mix">
+<strong>Takeaway:</strong> all 50 recent videos are long-form (46 of 50 are 4–7 minutes). The channel has no Shorts at all.</p>
+<hr>
+<h2>Key findings</h2>
+<ol>
+<li><strong>Practical &quot;you&quot; topics win.</strong> Videos about your body, your mind and your money get much more reach than nature, science-gadget or history topics. <em>Mind &amp; psychology</em> videos get <strong>2.54x</strong> the views of a typical video of the same age; <em>Body &amp; health</em> gets <strong>1.69x</strong>.</li>
+<li><strong>The series are the weak spot.</strong> <em>Public Speaking 101</em> (5 videos) gets <strong>0.60x</strong>, and <em>Think Like A Musician</em> got <strong>0.19x</strong>, the lowest of all 50.</li>
+<li><strong>Fans want the riddles back.</strong> Riddle and &quot;Demon of Reason&quot; comments got <strong>8,439 likes</strong>, more than any other theme. The one riddle in this period got <strong>2.0x</strong> typical reach.</li>
+<li><strong>No Shorts at all.</strong> In all 3 topic searches, Shorts make up <strong>65 of the 75</strong> most-viewed recent videos. TED-Ed is leaving that space to other creators.</li>
+<li><strong>More views, but fewer likes and comments per view.</strong> Since September the typical video gets more views (<strong>696,196</strong> vs <strong>386,935</strong> before) but a lower engagement rate (<strong>1.24</strong> vs <strong>2.58</strong>).</li>
+</ol>
+<hr>
+<h2>How we judged videos (fair to old and new)</h2>
+<p>Raw &quot;views per day&quot; makes brand-new videos look huge: a video&#39;s first days are its busiest. So each video is compared with <strong>what a typical TED-Ed video of the same age gets</strong> (a trend line fitted to all 50 videos). <strong>1x = typical, 2x = twice as good, 0.5x = half.</strong> Videos under 7 days old (<em>&quot;Why does it sometimes feel impossible to wake up?&quot;</em> and <em>&quot;Why is it so hard to solve world hunger?&quot;</em>) are too new to judge and are left out of the rankings.</p>
+<p><img src="charts/02_views_per_day_vs_age.png" alt="Views per day vs age">
+<strong>Takeaway:</strong> most videos sit close to the &quot;typical for age&quot; line. Moldy food, attention span and toys are far above it; Think Like A Musician and the microphone video are far below.</p>
+<hr>
+<h2>1. What is working</h2>
+<p><img src="charts/01_top_bottom_posts.png" alt="Strongest and weakest posts">
+<strong>Takeaway:</strong> the top 8 are all practical or curiosity questions about everyday life; the bottom 8 are niche topics, series episodes or vague titles.</p>
+<table>
+<thead>
+<tr>
+<th>Top videos</th>
+<th align="right">Views</th>
+<th align="right">Views/day</th>
+<th align="right">vs typical</th>
+<th align="right">Engagement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>What happens if you accidentally eat moldy food?</td>
+<td align="right">6,146,128</td>
+<td align="right">209,736</td>
+<td align="right">9.2x</td>
+<td align="right">0.69</td>
+</tr>
+<tr>
+<td>4 ways to fix your attention span</td>
+<td align="right">4,979,194</td>
+<td align="right">53,919</td>
+<td align="right">8.9x</td>
+<td align="right">1.19</td>
+</tr>
+<tr>
+<td>What toys have kids played with throughout history?</td>
+<td align="right">3,585,898</td>
+<td align="right">16,967</td>
+<td align="right">7.4x</td>
+<td align="right">0.36</td>
+</tr>
+<tr>
+<td>Why do some people have a better sense of direction than others?</td>
+<td align="right">1,649,715</td>
+<td align="right">15,810</td>
+<td align="right">3.0x</td>
+<td align="right">0.93</td>
+</tr>
+<tr>
+<td>What if you didn&#39;t brush your teeth for a year?</td>
+<td align="right">1,437,298</td>
+<td align="right">25,969</td>
+<td align="right">2.4x</td>
+<td align="right">1.25</td>
+</tr>
+<tr>
+<td>3 things to never do with a credit card</td>
+<td align="right">1,268,796</td>
+<td align="right">18,297</td>
+<td align="right">2.2x</td>
+<td align="right">1.27</td>
+</tr>
+<tr>
+<td>Ever walk into a room and forget what you were doing?</td>
+<td align="right">1,124,057</td>
+<td align="right">10,570</td>
+<td align="right">2.1x</td>
+<td align="right">0.90</td>
+</tr>
+<tr>
+<td>The mystery behind one of the world&#39;s deadliest diseases</td>
+<td align="right">1,439,697</td>
+<td align="right">70,907</td>
+<td align="right">2.0x</td>
+<td align="right">0.84</td>
+</tr>
+<tr>
+<td>Can you solve the Billy Bonka riddle? <em>(9th, effectively tied)</em></td>
+<td align="right">1,243,030</td>
+<td align="right">24,710</td>
+<td align="right">2.0x</td>
+<td align="right">1.08</td>
+</tr>
+</tbody></table>
+<p><strong>What the winners have in common</strong></p>
+<ul>
+<li><strong>They are about the viewer&#39;s own life</strong>: food in your fridge, your focus, your teeth, your credit card, forgetting why you walked into a room.</li>
+<li><strong>The title is a question or a promise anyone gets right away.</strong> Titles written as a question got <strong>1.00x</strong> typical reach vs <strong>0.82x</strong> for other titles (23 vs 25 videos). Titles starting with a number (&quot;4 ways…&quot;, &quot;3 things…&quot;) got <strong>1.14x</strong> vs <strong>0.92x</strong> (only 6 videos, so treat this as a hint). Having the educator&#39;s name in the title made almost no difference (<strong>0.93x</strong> with, <strong>0.98x</strong> without).</li>
+<li><strong>Big hits pull in casual viewers.</strong> The top 3 videos have below-median engagement (0.69, 1.19, 0.36). That is normal for videos that reach far beyond subscribers, so it is not a problem.</li>
+</ul>
+<p><img src="charts/03_topics.png" alt="Topics">
+<strong>Takeaway:</strong> mind, body and money topics get the most reach. Nature topics get the most engagement but the least reach.</p>
+<table>
+<thead>
+<tr>
+<th>Topic group</th>
+<th align="right">Videos</th>
+<th align="right">Reach vs typical</th>
+<th align="right">Engagement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mind &amp; psychology</td>
+<td align="right">4</td>
+<td align="right"><strong>2.54x</strong></td>
+<td align="right">1.06</td>
+</tr>
+<tr>
+<td>Body &amp; health</td>
+<td align="right">6</td>
+<td align="right"><strong>1.69x</strong></td>
+<td align="right">1.07</td>
+</tr>
+<tr>
+<td>Money &amp; society</td>
+<td align="right">5</td>
+<td align="right"><strong>1.46x</strong></td>
+<td align="right">1.28</td>
+</tr>
+<tr>
+<td>Riddles &amp; stories</td>
+<td align="right">5</td>
+<td align="right">1.13x</td>
+<td align="right">1.75</td>
+</tr>
+<tr>
+<td>History &amp; culture</td>
+<td align="right">8</td>
+<td align="right">0.93x</td>
+<td align="right">1.93</td>
+</tr>
+<tr>
+<td>Science &amp; tech</td>
+<td align="right">8</td>
+<td align="right">0.78x</td>
+<td align="right">1.83</td>
+</tr>
+<tr>
+<td>Nature &amp; animals</td>
+<td align="right">6</td>
+<td align="right">0.67x</td>
+<td align="right">2.58</td>
+</tr>
+<tr>
+<td>Public speaking series</td>
+<td align="right">5</td>
+<td align="right">0.60x</td>
+<td align="right">1.49</td>
+</tr>
+<tr>
+<td>Think Like A Musician</td>
+<td align="right">1</td>
+<td align="right">0.19x</td>
+<td align="right">2.51</td>
+</tr>
+</tbody></table>
+<p><em>(Topic groups are my own labels, put on each video by hand. Small groups, so read them as direction, not exact rules.)</em></p>
+<hr>
+<h2>2. Where the content is weak, and how to fix it</h2>
+<p><strong>a) The side series don&#39;t travel.</strong>
+<em>Public Speaking 101</em> videos got <strong>0.34x to 1.27x</strong> (median <strong>0.60x</strong>). The two that did fine had the broadest titles, <em>&quot;How to explain something complicated&quot;</em> (1.27x) and <em>&quot;4 ways to tell a great story&quot;</em> (1.16x). The narrow ones, <em>&quot;How to effectively use visuals in your presentation&quot;</em> (0.34x) and <em>&quot;How to present your ideas effectively&quot;</em> (0.60x), were weak. <em>Think Like A Musician</em> got 90,797 views and 434 views per day, the lowest of all 50.
+<strong>Fix:</strong> give each series episode a stand-alone title that sounds like a life skill (&quot;How to stop being boring when you talk&quot;), not a course module. Leave the series name out of the title (put it in the description and a playlist).</p>
+<p><strong>b) Titles that hide the topic.</strong>
+<em>&quot;The magical forest realm hiding at the bottom of the ocean&quot;</em> (0.31x) is about kelp forests and sea otters, but the title never says so. The comments loved it (<em>&quot;Using water colour style for an underwater forest is a brilliant choice&quot;</em>, 333 likes). <em>&quot;Why does a microphone go eeeEEEeeeeEE?&quot;</em> (0.23x after 8 days) and <em>&quot;What&#39;s happening inside a pinball machine?&quot;</em> (0.49x) are about objects most viewers don&#39;t care about.
+<strong>Fix:</strong> name the thing in the title, and tie it to the viewer: &quot;Why sea otters are secretly saving the ocean&quot;, or &quot;Why your mic screeches (and how to stop it)&quot;.</p>
+<p><strong>c) Niche nature and culture topics get a loyal crowd but little reach.</strong>
+<em>Nature &amp; animals</em> has the highest engagement (2.58) but only 0.67x reach. <em>Sumo</em> got 0.39x, <em>avalanches</em> 0.49x and the <em>slow loris</em> 0.56x. Fans like them, but they don&#39;t reach new people.
+<strong>Fix:</strong> keep some of these for loyal fans, but frame them with a human angle (&quot;What would happen if you were bitten by the only venomous primate?&quot;), the same way <em>moldy food</em> and <em>brushing teeth</em> did.</p>
+<p><strong>d) Engagement rate has halved since the summer.</strong></p>
+<p><img src="charts/04_monthly_trend.png" alt="Monthly trend">
+<strong>Takeaway:</strong> from September, views per video went up and the engagement rate roughly halved. (May has only 2 videos, one of them the toys hit.)</p>
+<p>Videos from June to August had a typical engagement rate of <strong>2.58</strong>. From September on it is <strong>1.24</strong>, while typical views went <em>up</em>. Part of this is age: older videos in this set have higher engagement (correlation <strong>0.72</strong>), so the summer videos may simply have built up more likes over time. Even so, comments are cheap to get.
+<strong>Fix:</strong> end each video with one concrete question for viewers (e.g. &quot;Have you ever eaten mold by accident? Tell us below&quot;) and pin it. The riddle video, which asks viewers to solve something, got 1,138 comments, the 2nd-highest of all 50 videos (only <em>moldy food</em>, with 6,146,128 views vs 1,243,030, had more).</p>
+<p><strong>e) Thumbnail promise vs. content.</strong>
+On the newest video the top comment says <em>&quot;The thumbnail is kinda misleading. I thought it was about being constantly tired throughout the day…&quot;</em> (598 likes).
+<strong>Fix:</strong> check that the thumbnail and title match the exact question the video answers.</p>
+<p><strong>f) Spam in the comments.</strong>
+A promo-style comment for a self-help book sits among the top comments on the newest video (125 likes). Hide or remove promo comments early so the top of the comments stays useful.</p>
+<hr>
+<h2>3. What the audience says</h2>
+<p><img src="charts/05_comment_themes.png" alt="Comment themes">
+<strong>Takeaway:</strong> animation praise comes up most often, but riddle requests get by far the most agreement (likes).</p>
+<p>I read the top 318 comments on 8 videos: 4 strong (moldy food, attention span, sleep inertia, Billy Bonka riddle) and 4 weak (Think Like A Musician, sumo, kelp forest, visuals in presentations).</p>
+<ul>
+<li><strong>&quot;Bring back the riddles.&quot;</strong> The most-liked theme (17 comments, <strong>8,439 likes</strong>). <em>&quot;i have waited years for the next riddle&quot;</em> (4,705 likes); <em>&quot;I wish there were more riddles, you guys haven&#39;t posted a riddle in years&quot;</em> (536 likes). People asked for riddles even under unrelated videos (sumo: <em>&quot;we need the riddles back&quot;</em>; kelp: <em>&quot;Pleeeease bring back the Demon of Reason&quot;</em>).</li>
+<li><strong>They love the hand-made animation.</strong> It came up most often (39 comments, 3,580 likes). They also clearly value that it&#39;s not AI: <em>&quot;thank you ted-ed for not turning into AI slop&quot;</em> (2,126 likes).</li>
+<li><strong>Students and teachers use the channel</strong> (17 comments, 1,281 likes): <em>&quot;I love how this came when i have exams&quot;</em> (673 likes), and teachers wanting to use videos in class.</li>
+<li><strong>Humour in the comments shows what hit a nerve.</strong> On moldy food: <em>&quot;When groceries get so expensive TED-Ed starts teaching us how to eat mold.&quot;</em> (6,380 likes). On attention span, viewers joked about not being able to finish the video. Viewers also posted their own summaries (2,097 likes), which shows they want short, practical takeaways.</li>
+<li><strong>Topic requests:</strong> &quot;History vs&quot; episodes, Capoeira, complex PTSD.</li>
+</ul>
+<hr>
+<h2>4. What&#39;s working for other creators right now</h2>
+<p><img src="charts/06_shorts_vs_long.png" alt="Shorts vs long">
+<strong>Takeaway:</strong> on TED-Ed&#39;s own themes, 65 of the 75 most-viewed recent videos by other creators are Shorts. TED-Ed&#39;s last 50 posts include none.</p>
+<p>Three searches (top 25 most-viewed videos from the last 90 days, any creator):</p>
+<table>
+<thead>
+<tr>
+<th>Search</th>
+<th align="right">Shorts in top 25</th>
+<th align="right">Median views</th>
+<th align="right">Median length</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;what happens to your body science explained&quot;</td>
+<td align="right">23</td>
+<td align="right">2,274,651</td>
+<td align="right">68 s</td>
+</tr>
+<tr>
+<td>&quot;how to focus brain psychology tips&quot;</td>
+<td align="right">21</td>
+<td align="right">253,670</td>
+<td align="right">54 s</td>
+</tr>
+<tr>
+<td>&quot;history explained animated&quot;</td>
+<td align="right">21</td>
+<td align="right">3,060,508</td>
+<td align="right">111 s</td>
+</tr>
+</tbody></table>
+<p>Examples that match TED-Ed&#39;s strengths:</p>
+<ul>
+<li><strong>Body:</strong> &quot;What happens to your body if you do a one-minute plank every day?&quot; (Eureka, 2,556,324 views); &quot;Your body on adrenaline&quot; (1,381,998); &quot;What Alcohol Does Inside Your Body in the First Hour&quot; (1,077,114).</li>
+<li><strong>Long animated explainers still win too:</strong> Kurzgesagt&#39;s &quot;Dying Is Complicated&quot; (14 min, 7,522,599 views).</li>
+<li><strong>History/myth:</strong> &quot;Why Is Pink For Girls? It Wasn&#39;t Always&quot; (3,796,228); &quot;The Colosseum Could Lift a Lion Through Its Floor&quot; (1,788,021); &quot;My Favorite Greek Myths [No AI]&quot; (21-min compilation, 3,502,118). &quot;No AI&quot; in the title is a selling point, which matches what TED-Ed&#39;s own commenters praise.</li>
+<li><strong>Focus:</strong> interactive &quot;focus test&quot; Shorts are common in the top 25.</li>
+</ul>
+<hr>
+<h2>5. New post ideas</h2>
+<p>Based on what wins on the channel (practical body, mind and money questions) and what is popular elsewhere. Each idea has a suggested format.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Idea</th>
+<th>Format</th>
+<th>Why (from the data)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>What happens to your body after one alcoholic drink?</td>
+<td><strong>Long</strong> (5–6 min) + a 60 s Short cut-down</td>
+<td>Body &amp; health reach 1.69x; &quot;What Alcohol Does Inside Your Body in the First Hour&quot; got 1,077,114 views in search</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What happens if you eat expired food?</td>
+<td><strong>Long</strong> (5–6 min)</td>
+<td>Direct follow-up to moldy food (9.2x, 6,146,128 views)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Why can&#39;t you stop scrolling?</td>
+<td><strong>Long</strong> (5–6 min)</td>
+<td>Mind &amp; psychology reach 2.54x; attention span got 8.9x</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Why do you forget names right after you hear them?</td>
+<td><strong>Long</strong> (5–6 min)</td>
+<td>Same idea as &quot;walk into a room and forget&quot; (2.1x)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>New riddle: &quot;Demon of Reason&quot; return</td>
+<td><strong>Long</strong> (riddle format) + a &quot;Can you solve this?&quot; Short teaser</td>
+<td>Riddle comments got 8,439 likes; last riddle got 2.0x and 1,138 comments</td>
+</tr>
+<tr>
+<td>6</td>
+<td>What happens to your body when you&#39;re scared?</td>
+<td><strong>Short</strong> (45–60 s)</td>
+<td>&quot;Your body on adrenaline&quot; Short got 1,381,998 views in search</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3 money mistakes almost everyone makes in their 20s</td>
+<td><strong>Long</strong> (5–6 min)</td>
+<td>Credit card video 2.2x; numbered titles 1.14x vs 0.92x</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Why is pink for girls?</td>
+<td><strong>Short</strong> (60–90 s)</td>
+<td>&quot;Why Is Pink For Girls? It Wasn&#39;t Always&quot; got 3,796,228 views in search</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Greek myths compilation, hand-animated, &quot;no AI&quot;</td>
+<td><strong>Long</strong> compilation (20+ min)</td>
+<td>&quot;My Favorite Greek Myths [No AI]&quot; got 3,502,118 views; &quot;not AI&quot; praise got 2,129 likes in TED-Ed comments</td>
+</tr>
+<tr>
+<td>10</td>
+<td>&quot;One surprising fact&quot; clips from moldy food, attention span, teeth, sense of direction</td>
+<td><strong>Shorts</strong> (45–60 s each), linking to the full video</td>
+<td>These 4 videos reached 9.2x, 8.9x, 2.4x and 3.0x</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. When to post</h2>
+<p><img src="charts/07_weekday.png" alt="Performance by weekday">
+<strong>Takeaway:</strong> Tuesday and Thursday perform about the same. Thursday has slightly more views per day, Tuesday a slightly higher engagement rate, and on the age-fair measure they are nearly equal.</p>
+<table>
+<thead>
+<tr>
+<th>Day (UTC)</th>
+<th align="right">Videos</th>
+<th align="right">Median views/day</th>
+<th align="right">Median engagement</th>
+<th align="right">Age-adjusted views</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tuesday</td>
+<td align="right">31</td>
+<td align="right">6,727</td>
+<td align="right">1.68</td>
+<td align="right">0.92x</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td align="right">19</td>
+<td align="right">7,253</td>
+<td align="right">1.41</td>
+<td align="right">0.96x</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Every video went out at <strong>15:00 or 16:00 UTC</strong>. The switch to 16:00 UTC began on 2026-11-03, which lines up with the end of US summer time, so it looks like the same local time in New York.</li>
+<li>No other days or times were tried, so the data can&#39;t say whether they&#39;d be better. <strong>Keep Tue/Thu for long videos.</strong> If you want to test, put the new Shorts on other days (Mon/Wed/Fri).</li>
+</ul>
+<hr>
+<h2>7. 30-day plan (starts 2026-12-29)</h2>
+<p>Keep long videos on <strong>Tue/Thu at 16:00 UTC</strong>. Add <strong>3 Shorts a week</strong> (Mon/Wed/Fri, 16:00 UTC) cut from existing videos.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Long videos (Tue / Thu, 16:00 UTC)</th>
+<th>Shorts (Mon / Wed / Fri, 16:00 UTC)</th>
+<th>Other actions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong> (Dec 29, Dec 31)</td>
+<td>Tue: <em>What happens if you eat expired food?</em> · Thu: <em>Why can&#39;t you stop scrolling?</em></td>
+<td>Moldy food fact · Attention span tip · Teeth fact</td>
+<td>Pin a viewer question on every new video. Remove promo/spam comments.</td>
+</tr>
+<tr>
+<td><strong>2</strong> (Jan 5, Jan 7)</td>
+<td>Tue: <strong>New riddle</strong> (announce it in a Community post the day before) · Thu: <em>3 money mistakes almost everyone makes in their 20s</em></td>
+<td>Sense of direction · Credit card tip · Riddle teaser (&quot;Can you solve this?&quot;)</td>
+<td>Retitle 2–3 weak videos to name the topic (e.g. kelp forest video → mention sea otters/kelp).</td>
+</tr>
+<tr>
+<td><strong>3</strong> (Jan 12, Jan 14)</td>
+<td>Tue: <em>What happens to your body after one drink?</em> · Thu: <em>Why do you forget names right after you hear them?</em></td>
+<td>Walk-into-a-room memory fact · Toys history fact · Billy Bonka riddle clip</td>
+<td>Next series episode: stand-alone life-skill title, series name in description only.</td>
+</tr>
+<tr>
+<td><strong>4</strong> (Jan 19, Jan 21)</td>
+<td>Tue: <em>Greek myths compilation</em> (long, hand-animated, &quot;no AI&quot; in title) · Thu: a nature video with a clear, human title, e.g. <em>What would happen if you were bitten by a venomous animal you&#39;ve never heard of?</em></td>
+<td>New Short: <em>What happens to your body when you&#39;re scared?</em> · New Short: <em>Why is pink for girls?</em> · Dark Disney fairy tales clip</td>
+<td>Review the results (below) and plan next month.</td>
+</tr>
+</tbody></table>
+<p><strong>How to tell if it worked:</strong> compare each new video with the channel&#39;s current typical figures: <strong>6,868 views per day</strong> and <strong>1.49 engagement</strong>. Use the same age-fair comparison (re-run <code>analysis.py</code> on fresh data). Aim for:</p>
+<ul>
+<li>New long videos at or above <strong>1x</strong> typical for their age.</li>
+<li>Engagement back above <strong>1.49</strong> on videos with a pinned question.</li>
+<li>A riddle video at or above the last one&#39;s <strong>2.0x</strong>.</li>
+<li>Shorts linking viewers to the full videos. Track Shorts views separately; there is no TED-Ed Shorts baseline in this data.</li>
+</ul>
+<hr>
+<h3>Files</h3>
+<ul>
+<li><code>charts/</code> – all 8 charts</li>
+<li><code>data/channel.json</code>, <code>data/recent_posts.json</code>, <code>data/comments_*.json</code>, <code>data/search_*.json</code> – raw tool results</li>
+<li><code>data/posts_enriched.csv</code>, <code>data/stats.json</code> – calculated figures</li>
+<li><code>analysis_explore.py</code>, <code>analysis.py</code> – all calculations and charts</li>
+</ul>
+<p><em>Limits: 50 videos is a sample; topic groups were labelled by hand; comment themes were counted by keyword matching on the top 40 comments per video; search results show what is popular, not why.</em></p>
+</main><footer>Generated by the Social Media Manager agent (Claude Managed Agents + a YouTube MCP server). Numbers computed in Python from public YouTube data.</footer></body></html>
